@@ -1,23 +1,21 @@
+
 def check_collision(x1, y1, w1, h1, x2, y2, w2, h2):
     """
     Checks if two rectangles are colliding (overlapping).
-    
-    Parameters:
-    x1, y1: Top-left coordinate of Rectangle 1
-    w1, h1: Width and Height of Rectangle 1
-    x2, y2: Top-left coordinate of Rectangle 2
-    w2, h2: Width and Height of Rectangle 2
-    
-    Returns:
-    True if rectangles overlap, False otherwise
-    
-    Hint: It's easier to check when they DON'T overlap:
-    - Rect 1 is completely to the left of Rect 2
-    - Rect 1 is completely to the right of Rect 2
-    - Rect 1 is completely above Rect 2
-    - Rect 1 is completely below Rect 2
-    
-    If none of these are true, they must be overlapping!
+    Returns True if they overlap, False otherwise.
     """
-    # TODO: Implement collision detection logic
-    pass
+
+    if (x1 + w1 <= x2 or
+        x1 >= x2 + w2 or
+        y1 + h1 <= y2 or
+        y1 >= y2 + h2):
+
+        return False
+
+    else:
+        return True
+
+
+result = check_collision(10, 10, 50, 50, 40, 40, 50, 50)
+
+print("Collision:", result)
